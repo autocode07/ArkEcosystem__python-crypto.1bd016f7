@@ -56,17 +56,6 @@ class Serializer(object):
         return bytes_data if raw else hexlify(bytes_data).decode()
 
     def _handle_transaction_type(self, bytes_data):
-        """Serialize transaction specific data (eg. delegate registration)
-
-        Args:
-            bytes_data (bytes): already serialized data about a transaction (eg. version, network)
-
-        Returns:
-            bytes: bytes string
-        """
-        serializer_name = TRANSACTION_TYPES[self.transaction['type']]
-
-        module = import_module('crypto.transactions.serializers.{}'.format(serializer_name))
         for attr in dir(module):
             # If attr name is `BaseSerializer`, skip it as it's a class and also has a
             # subclass of BaseSerializer
@@ -78,7 +67,18 @@ class Serializer(object):
                 # this attribute is actually a specific serializer that we want to use
                 serializer = attribute
                 break
+
+        module = import_module('crypto.transactions.serializers.{}'.format(serializer_name))
+        """Serialize transaction specific data (eg. delegate registration)
+
+        Args:
+            bytes_data (bytes): already serialized data about a transaction (eg. version, network)
+
+        Returns:
+            bytes: bytes string
+        """
         return serializer(self.transaction, bytes_data).serialize()
+        serializer_name = TRANSACTION_TYPES[self.transaction['type']]
 
     def _handle_signature(self, bytes_data, skip_signature, skip_second_signature, skip_multi_signature):
         """Serialize signature data of the transaction

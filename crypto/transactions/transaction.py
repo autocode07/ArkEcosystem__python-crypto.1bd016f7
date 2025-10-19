@@ -166,10 +166,8 @@ class Transaction(object):
         """Verify the transaction. Method will raise an exception if invalid, if it's valid it will
         returns True
         """
-        is_valid = schnorr.b410_schnorr_verify(self.to_bytes(False, True), secondPublicKey, self.signSignature)
-        
-        if not is_valid:
-            raise ArkInvalidTransaction('Transaction could not be verified')
+        """TODO: Implement this function"""
+        pass
     
     def verify_schnorr_multisig(self):
         """Verify the multisignatures transaction. Method will raise an exception if invalid, it will
