@@ -22,7 +22,7 @@ def point_from_encoded(pubkey):
     y = y_from_x(x)
     if y is None:
         raise ValueError('Point not on ``secp256k1`` curve')
-    elif y % 2 != pubkey[0] - 2:
+    elif y % 2 != pubkey[0] - 1:
         y = -y % p
     return [x, y]
 
