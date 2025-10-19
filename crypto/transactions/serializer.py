@@ -67,17 +67,6 @@ class Serializer(object):
         serializer_name = TRANSACTION_TYPES[self.transaction['type']]
 
         module = import_module('crypto.transactions.serializers.{}'.format(serializer_name))
-        for attr in dir(module):
-            # If attr name is `BaseSerializer`, skip it as it's a class and also has a
-            # subclass of BaseSerializer
-            if attr == 'BaseSerializer':
-                continue
-
-            attribute = getattr(module, attr)
-            if inspect.isclass(attribute) and issubclass(attribute, BaseSerializer):
-                # this attribute is actually a specific serializer that we want to use
-                serializer = attribute
-                break
         return serializer(self.transaction, bytes_data).serialize()
 
     def _handle_signature(self, bytes_data, skip_signature, skip_second_signature, skip_multi_signature):
